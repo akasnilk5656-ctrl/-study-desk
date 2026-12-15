@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f766e"></head><body><main>
+<h1 style="display:flex;gap:10px;align-items:center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0f766e"/><path d="M9 18q8-4 15 2 7-6 15-2v19q-8-3-15 2-7-5-15-2z" fill="#fff"/><path d="M24 20v19" stroke="#0f766e" stroke-width="2"/><path d="M24 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd54a"/></svg>Study Desk</h1>
+<div id="hero"><b id="hi"></b><span id="date"></span><div id="stats"></div></div>
+<nav><button data-t="timer" class="on">Timer</button><button data-t="cal">Calendar</button><button data-t="goal">Goals</button><button data-t="chat">AI</button><button data-t="fr">Friends</button><button data-t="lb">Rank</button><button data-t="note">Notes</button><button data-t="grp">Group</button><button data-t="pai">Personal</button></nav>
+
+<section id="timer" class="show">
+<ul id="pins"></ul>
+<label class="row"><input type="checkbox" id="power" checked style="flex:none"> Timer on</label>
+<div id="tbox">
+<p id="quote"></p>
+<div style="background:linear-gradient(#c9ecff,#fff4fb);border:2px solid var(--line);border-radius:20px;text-align:center;color:#17352f"><div id="plant"></div><b id="stage"></b><div id="tree"></div><b id="tinfo" style="display:block;padding:4px 8px 10px"></b></div>
+<div class="row"><select id="fl" aria-label="Ful bachun"></select><input id="fc" type="color" hidden aria-label="Ful er rong"></div>
+<div id="fsw" class="row" style="flex-wrap:wrap" role="group" aria-label="Ful er rong"></div>
+<div class="row"><input id="cn" placeholder="Ful er naam (jemon: Mithu)" maxlength="20" aria-label="Ful er naam"><button id="cs" class="pri">Ful save koro</button></div>
+<div class="row"><button id="cd">Ei ful muche felo</button></div><p id="cmsg" style="min-height:1.2em;margin:0"></p>
+<div id="garden" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;border-bottom:10px solid #6bbf59;border-radius:10px;min-height:30px"></div>
+<div class="row" id="cats" style="flex-wrap:wrap"></div>
+<details><summary>Category add / delete</summary>
+<form id="kf"><div class="row"><input id="kn" placeholder="Category naam" maxlength="20"><input id="km" type="number" min="1" max="600" placeholder="Min"></div><label class="row"><input type="checkbox" id="kb" style="flex:none"> Eta break (porar somoye dhora hobe na)</label><div class="row"><button class="pri">Add category</button></div></form>
+<ul id="kl"></ul></details>
+<form class="row" id="tf"><input id="cm" type="number" min="1" max="600" placeholder="Nijer moto minute"><button>Set timer</button></form>
+<div class="row"><select id="sub" aria-label="Subject"></select></div>
+<div id="ring"><div id="time">25:00</div></div>
+<div class="row"><button id="go" class="pri">Start</button><button id="reset">Reset</button></div>
+<p id="today"></p>
+<details><summary>Design bodlan</summary>
+<div class="row"><select id="th" aria-label="Theme"><option value="">Khata theme</option><option value="night">Raater akash</option><option value="sunset">Sunset</option><option value="forest">Forest</option><option value="pink">Cute pink</option><option value="ocean">Ocean</option><option value="lavender">Lavender</option><option value="coffee">Coffee</option></select><select id="st" aria-label="Timer style"><option value="">Gol ring</option><option value="card">Boro card</option><option value="bar">Progress bar</option></select></div>
+<div class="row"><input id="qt" placeholder="Nijer motivation line likhun" maxlength="80"></div><div class="row"><select id="at" aria-label="App theme"><option value="">App theme: default</option><option value="ocean">Ocean</option><option value="lavender">Lavender</option><option value="sunrise">Sunrise</option><option value="night">Night</option></select></div></details></div>
+<form class="row" id="sf"><input id="si" placeholder="Notun subject" maxlength="40"><button class="pri">Add subject</button></form>
+<ul id="sl"></ul></section>
+
+<section id="cal">
+<div class="row"><button id="prev" aria-label="Previous month">‹</button><b id="month" style="flex:1;text-align:center;align-self:center"></b><button id="next" aria-label="Next month">›</button></div>
+<div id="grid"></div>
+<form class="row" id="rf" style="flex-wrap:wrap"><input id="g1" type="date" aria-label="Theke" style="flex:1"><input id="g2" type="date" aria-label="Porjonto" style="flex:1"><input id="gr" placeholder="Goal (jemon: Math revision)" maxlength="120" style="flex:2 1 100%"><button class="pri">Goal add (date theke date)</button></form>
+<p style="margin:0">Calendar e duto date tap korle theke/porjonto bosbe.</p>
+<form class="row" id="ef"><input id="ei" placeholder="Ei diner plan likhun" maxlength="120"><button class="pri">Add</button></form>
+<ul id="el"></ul></section>
+
+<section id="goal">
+<form class="row" id="gf"><input id="gi" placeholder="Notun goal" maxlength="120"><button class="pri">Add goal</button></form>
+<ul id="gl"></ul>
+<div class="row"><label for="tg" style="align-self:center">Amar porar target (minute/din)</label><input id="tg" type="number" min="5" max="1000" style="max-width:90px"></div></section>
+
+<section id="chat">
+<div id="bot"><div><b>Study Buddy</b><br><small>Apnar porar AI bondhu</small></div></div>
+<div class="row"><select id="as" aria-label="Subject"><option>Je kono subject</option><option>Math</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Bangla</option><option>English</option><option>ICT</option><option>Accounting</option><option>Economics</option><option>General knowledge</option></select><select id="ak" aria-label="Ki chan"><option value="Solve step by step.">Solve koro</option><option value="Explain very simply with an example.">Sohoj kore bujhao</option><option value="Give a short revision note.">Short note</option><option value="Ask 5 MCQ questions on the topic and hold the answers until the student replies.">MCQ test nao</option><option value="Translate it and explain the grammar.">Translate + grammar</option></select></div>
+<input id="al" placeholder="Apnar class (jemon: Class 9, HSC)" maxlength="30" style="width:100%">
+<div id="log"><div class="m">Proshno likhun ba onker chobi din, ami step by step solve kore dibo.</div></div>
+<div class="row"><input id="img" type="file" accept="image/*" aria-label="Proshner chobi"></div>
+<form class="row" id="cf"><input id="ci" placeholder="Proshno likhun" maxlength="1000"><button class="pri" id="send">Send</button></form></section>
+
+<section id="fr">
+<details id="me" open><summary>Amar profile ar friend add</summary>
+<form class="row" id="nf"><input id="nm" placeholder="Username (a-z, 0-9, _)" maxlength="20" autocapitalize="off"><button>Save</button></form>
+<p id="fs">Friends load hocche…</p>
+<form class="row" id="uf"><input id="un" placeholder="Friend er username" maxlength="20" autocapitalize="off"><button class="pri">Add</button></form>
+<div class="row"><select id="ppl" aria-label="Manush"></select><button id="add" class="pri">Add friend</button></div>
+<div class="row"><select id="av" aria-label="Profile logo"><option value="">Profile logo bachun</option><option value="👨‍🎓">👨‍🎓 Male</option><option value="👩‍🎓">👩‍🎓 Female</option></select></div>
+<div id="mepic" style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap"></div>
+</details>
+<select id="pick" hidden></select>
+<div id="chips" style="display:flex;gap:8px;overflow-x:auto;padding:4px 0"></div>
+<p id="head" style="display:flex;flex-direction:column;align-items:center"></p>
+<div id="flog" style="display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow:auto"></div>
+<div class="row" id="qk" style="flex-wrap:wrap"></div>
+<form class="row" id="mf"><input id="mi" placeholder="Message" maxlength="500"><button class="pri" id="ms">Send</button></form>
+</section>
+
+<section id="grp">
+<div id="glist" role="group" aria-label="Group list"></div>
+<details id="gnew"><summary>+ Notun group banao</summary>
+<form id="gcf"><div class="row"><input id="gcn" placeholder="Group er naam (jemon: Class 9 Math)" maxlength="30"></div>
+<div class="row"><input id="gcd" placeholder="Choto description" maxlength="80"></div>
+<div class="row"><select id="gce" aria-label="Icon"></select><select id="gcc" aria-label="Rong"></select><select id="gcm" aria-label="Koyjon member"><option value="10">10 jon</option><option value="15">15 jon</option><option value="20" selected>20 jon</option></select></div>
+<div class="row"><button class="pri">Group banao</button></div></form></details>
+<div id="ghero"></div>
+<div class="row"><button id="gdl" hidden>Ei group muchho</button></div>
+<p id="gst">Group load hocche…</p>
+<div class="row"><button id="gjn" class="pri">Group e join koro</button><button id="glv" hidden>Group chharo</button></div>
+<div id="gmem" style="display:flex;gap:8px;overflow-x:auto;padding:4px 0"></div>
+<div id="gfd" style="display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;min-height:140px"></div>
+<form class="row" id="gfm" hidden><input id="gtx" placeholder="Group e message ba chobir caption" maxlength="500"><button type="button" id="gpb" aria-label="Porar chobi pathao">📷</button><input id="gpx" type="file" accept="image/*" hidden><button class="pri">Send</button></form>
+</section>
+
+<section id="pai">
+<div style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0f766e,#2f6b2f);color:#fff;padding:12px 14px;border-radius:20px;margin-bottom:10px"><div style="font-size:30px">🧠</div><div><b>Personal AI</b><br><small>Offline • kono AI er shathe connected na • shudhu tomar data diye</small></div></div>
+<label class="row" style="align-items:center;gap:8px"><input type="checkbox" id="off" style="width:20px;height:20px"><span>Offline mode: cloud bondho (data shudhu ei device e)</span></label>
+<p id="offn" style="margin:0 0 8px"></p>
+<div id="pchips" class="row" style="flex-wrap:wrap"></div>
+<div id="plog" aria-live="polite"></div>
+<form class="row" id="pf"><input id="pi" placeholder="Jemon: ajker plan, soptaho, goal add Math, 12*8" maxlength="200"><button class="pri">Send</button></form>
+</section>
+
+<section id="note">
+<form id="of"><textarea id="oi" placeholder="Kichu likhe rakhun" maxlength="2000" rows="4" style="width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px"></textarea><div class="row"><button class="pri">Save note</button></div></form>
+<ul id="ol"></ul></section>
+
+<section id="lb"><p>Mot porar minute (shesh kora session)</p><ul id="board"></ul></section>
+</main>
+<script src="app.js"></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script></body></html>
